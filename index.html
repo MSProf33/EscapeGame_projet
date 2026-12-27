@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d24">
+<title>Portail scolaire — Accès administrateur</title>
+<style>
+:root{
+  --bg:#080c20;--panel:#111936;--panel2:#172246;--line:#293969;
+  --cyan:#56e7ff;--violet:#a879ff;--text:#edf3ff;--muted:#9aa9ce;
+  --red:#ff547c;--green:#63f5c2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25205a 0%,transparent 42%),radial-gradient(ellipse at 0% 90%,#102d50 0%,transparent 45%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background:repeating-linear-gradient(0deg,transparent 0 3px,#8aa8ff 4px);mix-blend-mode:screen}
+.wrap{width:min(100%,760px);margin:auto;padding:16px 14px 36px;position:relative}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:5px 2px 14px}
+.brand{font-weight:800;letter-spacing:1.6px;font-size:15px}
+.brand span{color:var(--cyan)}
+.badge{font-size:10px;letter-spacing:1px;color:var(--green);border:1px solid #347e78;border-radius:20px;padding:6px 9px;background:#0d282f}
+.system{font-size:10px;color:var(--muted);letter-spacing:1.4px;margin:17px 2px 8px}
+h1{font-size:clamp(23px,6vw,34px);line-height:1.08;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+.alert{border:1px solid #75436c;background:linear-gradient(100deg,#351d4c,#1c2147);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;margin-bottom:15px;font-size:12px}
+.alert strong{color:#ffb6d0}
+.card{background:linear-gradient(145deg,rgba(22,33,69,.97),rgba(12,19,44,.97));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #0005;margin:13px 0}
+.cardhead{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cardhead h2{font-size:14px;margin:0;letter-spacing:.5px}
+.tag{font-size:9px;color:var(--cyan);border:1px solid #36768a;padding:5px 7px;border-radius:5px;letter-spacing:1px;white-space:nowrap}
+.identity{padding:15px 16px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.value{font-size:13px;font-weight:700}
+.tabs{display:flex;gap:7px;padding:0 14px 13px;overflow:hidden}
+.tab{font-size:11px;padding:8px 10px;border-radius:7px;background:#0c1430;color:var(--muted);border:1px solid var(--line)}
+.tab.active{color:var(--cyan);border-color:#3a8ba1;background:#10283e}
+.tablewrap{padding:0 13px 15px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:10px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid #26345d}
+td:last-child,th:last-child{text-align:right}
+.subject{font-weight:600}
+.note{font-weight:800;color:#ff7897}
+.average{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#241a45,#172348);border-top:1px solid #3c3a75}
+.average small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:5px}
+.average strong{font-size:28px;color:var(--red)}
+.average strong span{font-size:13px;color:#c5cde5}
+.edit{border:0;border-radius:9px;padding:11px 13px;background:linear-gradient(100deg,var(--violet),#657dff);color:#fff;font-weight:800;font-size:12px;box-shadow:0 0 18px #9770ff55}
+.edit:active,.primary:active{transform:scale(.98)}
+.panel{padding:16px}
+.panel h3{margin:0 0 7px;font-size:15px}
+.panel p{margin:0 0 13px;color:var(--muted);font-size:12px;line-height:1.5}
+.formrow{display:flex;gap:9px;align-items:stretch}
+input{min-width:0;flex:1;background:#080f27;border:1px solid #485b91;border-radius:9px;color:white;padding:13px;font-size:18px;font-weight:800;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #56e7ff20}
+.primary{border:0;border-radius:9px;padding:0 15px;background:linear-gradient(100deg,#00a9c8,#566dff);color:white;font-weight:800;font-size:12px}
+.hint{font-size:10px;color:var(--muted);margin-top:9px}
+.hidden{display:none!important}
+.footer{text-align:center;color:#7181aa;font-size:9px;letter-spacing:1px;margin:20px 0 0}
+.overlay{position:fixed;inset:0;background:#050817ed;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{width:min(100%,440px);text-align:center;border:1px solid #4b9eaa;border-radius:18px;padding:25px 20px;background:linear-gradient(145deg,#142c49,#17163e);box-shadow:0 0 55px #4bdcff35}
+.check{font-size:42px;color:var(--green);text-shadow:0 0 20px #63f5c2}
+.modal h2{font-size:22px;letter-spacing:1px;margin:8px 0;color:var(--green)}
+.modal p{color:#c6d3f0;font-size:13px;line-height:1.6}
+.code{font-family:monospace;color:var(--cyan);font-size:11px;line-height:1.8;text-align:left;background:#080f25;border:1px solid #293d6a;border-radius:9px;padding:12px;margin:15px 0}
+@media(max-width:390px){.wrap{padding:12px 10px 28px}.identity{gap:9px}.cardhead{padding:13px}.tablewrap{padding:0 8px 12px}td{padding:11px 6px}.edit{padding:10px}.average{padding:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline">
+    <div class="brand">PORTAIL<span>·</span>SCOLAIRE <span>//</span> NX</div>
+    <div class="badge">● SESSION ACTIVE</div>
+  </div>
+  <div class="system">ENVIRONNEMENT ADMINISTRATEUR / CONNEXION SÉCURISÉE</div>
+  <h1>Espace de suivi scolaire</h1>
+  <p class="subtitle">Consultation du dossier élève — année scolaire 2026 / 2027</p>
+  <div class="alert"><span>⚠</span><div><strong>ALERTE SYSTÈME</strong><br>Une anomalie a été détectée dans le dossier consulté.</div></div>
+
+  <section class="card">
+    <div class="cardhead"><h2>IDENTITÉ DE L'ÉLÈVE</h2><span class="tag">DOSSIER #NX-2048</span></div>
+    <div class="identity">
+      <div><div class="label">Nom / Prénom</div><div class="value">ÉLÈVE CONFIDENTIEL</div></div>
+      <div><div class="label">Classe</div><div class="value">3e — GROUPE A</div></div>
+      <div><div class="label">Établissement</div><div class="value">COLLÈGE CENTRAL</div></div>
+      <div><div class="label">Responsable du dossier</div><div class="value">ADMINISTRATION</div></div>
+    </div>
+    <div class="tabs"><div class="tab">Vie scolaire</div><div class="tab active">Notes & résultats</div><div class="tab">Compétences</div></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>MATIÈRE</th><th>ENSEIGNANT</th><th>MOYENNE</th></tr></thead>
+        <tbody>
+          <tr><td class="subject">Mathématiques</td><td>—</td><td class="note">2,00</td></tr>
+          <tr><td class="subject">Français</td><td>—</td><td>12,50</td></tr>
+          <tr><td class="subject">Histoire-Géo</td><td>—</td><td>14,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="average">
+      <div><small>MOYENNE GÉNÉRALE</small><strong id="average">2,00 <span>/ 20</span></strong></div>
+      <button class="edit" id="editBtn">✎ MODIFIER</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="editPanel">
+    <div class="cardhead"><h2>ÉDITION DES RÉSULTATS</h2><span class="tag">ACCÈS ADMIN</span></div>
+    <div class="panel">
+      <h3>Modification de la moyenne générale</h3>
+      <p>Une autorisation administrateur est requise pour modifier cette donnée. Saisissez la nouvelle moyenne à appliquer au dossier.</p>
+      <div class="formrow"><input id="newAverage" type="number" min="0" max="20" step="0.01" inputmode="decimal" placeholder="Nouvelle moyenne" aria-label="Nouvelle moyenne"><button class="primary" id="validateBtn">VALIDER</button></div>
+      <div class="hint">Format attendu : une valeur comprise entre 0 et 20.</div>
+      <div class="hint" id="error" style="color:#ff7897" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="footer">NX-SCHOOL // SIMULATION LOCALE // AUCUNE DONNÉE TRANSMISE</div>
+</main>
+
+<div class="overlay hidden" id="success">
+  <div class="modal">
+    <div class="check">✓</div>
+    <h2>ACCÈS MODIFIÉ</h2>
+    <p>La nouvelle donnée a été injectée dans le dossier scolaire.</p>
+    <div class="code" id="log">[OK] Vérification des droits administrateur…<br>[OK] Écriture dans la base de données…<br>[OK] Moyenne générale : 20,00 / 20<br>[OK] Intégrité du dossier vérifiée.</div>
+    <p><strong style="color:var(--cyan);letter-spacing:1px">PIRATAGE RÉUSSI — MISSION ACCOMPLIE</strong></p>
+  </div>
+</div>
+
+<script>
+const editBtn=document.getElementById('editBtn');
+const editPanel=document.getElementById('editPanel');
+const input=document.getElementById('newAverage');
+const error=document.getElementById('error');
+editBtn.addEventListener('click',()=>{
+  editPanel.classList.remove('hidden');
+  editPanel.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>input.focus(),350);
+});
+function validate(){
+  const raw=input.value.trim().replace(',','.');
+  const value=Number(raw);
+  if(raw===''||!Number.isFinite(value)||value<0||value>20){
+    error.textContent='Valeur invalide. Saisissez une moyenne entre 0 et 20.';
+    input.focus();return;
+  }
+  if(Math.abs(value-20)>0.0001){
+    error.textContent='Modification refusée : la valeur saisie ne correspond pas à la cible de la mission.';
+    input.focus();return;
+  }
+  document.getElementById('average').innerHTML='20,00 <span>/ 20</span>';
+  document.getElementById('success').classList.remove('hidden');
+}
+document.getElementById('validateBtn').addEventListener('click',validate);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')validate()});
+</script>
+</body>
+</html>
